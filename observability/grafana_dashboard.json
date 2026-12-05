@@ -1,0 +1,51 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 1,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "title": "RabbitMQ AMQP Queue Depth (Ready + Unacked)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "queue_depth", "legendFormat": "Queue Depth" }]
+    },
+    {
+      "title": "Active Celery Evaluation Worker Replicas",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "active_workers_count", "legendFormat": "Active Replicas" }]
+    },
+    {
+      "title": "Dead Letter Queue (DLQ) Poison Pills",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "dead_letter_queue_size", "legendFormat": "DLQ Size" }]
+    },
+    {
+      "title": "Submissions Breakdown by Verdict (Rate)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "rate(submissions_total{verdict='ACCEPTED'}[1m])", "legendFormat": "Accepted" },
+        { "expr": "rate(submissions_total{verdict='WRONG_ANSWER'}[1m])", "legendFormat": "Wrong Answer" },
+        { "expr": "rate(submissions_total{verdict='TIME_LIMIT_EXCEEDED'}[1m])", "legendFormat": "TLE" },
+        { "expr": "rate(submissions_total{verdict='SYSTEM_ERROR'}[1m])", "legendFormat": "System Error" }
+      ]
+    },
+    {
+      "title": "Average Sandbox Judge Execution Time (ms)",
+      "type": "gauge",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "fieldConfig": { "defaults": { "unit": "ms" } },
+      "targets": [{ "expr": "avg_judge_time_ms", "legendFormat": "Avg Latency" }]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "title": "Distributed Code Judge Cluster Overview",
+  "uid": "judge-cluster-metrics"
+}

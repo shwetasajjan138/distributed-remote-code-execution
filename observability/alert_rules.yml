@@ -1,0 +1,29 @@
+groups:
+  - name: judge_system_alerts
+    rules:
+      - alert: DeadLetterQueueNotEmpty
+        expr: dead_letter_queue_size > 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Dead Letter Queue (DLQ) Poison Pill Detected"
+          description: "Submissions failed max retry attempts (3x) and were routed to DLQ. Current size: {{ $value }}"
+
+      - alert: HighQueueBacklog
+        expr: queue_depth > 15
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "RabbitMQ Queue Backlog Spike"
+          description: "AMQP submission queue depth exceeded 15 pending jobs. Current depth: {{ $value }}"
+
+      - alert: WorkerNodesOffline
+        expr: active_workers_count == 0
+        for: 5s
+        labels:
+          severity: page
+        annotations:
+          summary: "All Celery Evaluation Workers Down"
+          description: "Zero active Celery worker nodes are responding to heartbeat."

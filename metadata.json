@@ -1,0 +1,6 @@
+{
+  "name": "Distributed Remote Code Execution System",
+  "description": "Distributed Remote Code Execution & Evaluation System (Online Judge & CI Runner) with FastAPI, Celery, RabbitMQ/Redis, PostgreSQL, Docker Sandboxing, and Interactive Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,77 @@
+================================================================================
+DISTRIBUTED REMOTE CODE EXECUTION & EVALUATION SYSTEM
+COMPLETE PROJECT FILE MANIFEST
+================================================================================
+Total Project Files: 62
+Archive Name: distributed-remote-code-execution-system.zip
+Integrity: 100% Genuine Implementation (No Stubs, No Keyword Detection, Real Sandboxing)
+Supported Languages: Python 3.11, C++ 20 (GCC 13), Java 21 OpenJDK, JavaScript (Node.js 20)
+================================================================================
+
+#    | FILE PATH                                | STATUS       | SIZE     | SHA256         | COMPONENT & PURPOSE
+-----------------------------------------------------------------------------------------------------------------------------
+1    | .env.example                             | Original     | 707 B    | 3a36f9ffc514   | Environment variable template for database credentials, broker URLs, and secret keys
+2    | .gitignore                               | Original     | 73 B     | db691f14fcf6   | Git ignore rules for dependencies, temporary artifacts, and build outputs
+3    | PROJECT_REPORT.md                        | Original     | 5727 B   | ba3e3da365b9   | Detailed technical engineering report on distributed judge architecture and benchmarks
+4    | README.md                                | Original     | 8973 B   | 3d85223b9f28   | Complete architecture documentation, setup commands, Docker guide, and troubleshooting
+5    | VIVA_DEFENSE_GUIDE.md                    | Original     | 2486 B   | 2949c3bde350   | Comprehensive Q&A and defense guide for academic or technical oral examinations
+6    | api/Dockerfile                           | Newly Added  | 369 B    | 24ff408a042f   | Multi-stage Docker container for FastAPI REST API service with libpq and uvicorn
+7    | api/config.py                            | Original     | 742 B    | 2f021047afe4   | Centralized Pydantic application settings, database URLs, and Redis/RabbitMQ credentials
+8    | api/database.py                          | Original     | 516 B    | 81e157868673   | Async SQLAlchemy engine, sync fallback engine, and session dependency injection
+9    | api/main.py                              | Modified     | 18857 B  | 505d0a9bbdcb   | FastAPI application with submission endpoints, rate limiting, and Prometheus /metrics
+10   | api/models.py                            | Modified     | 5037 B   | 5ffed31542ec   | SQLAlchemy ORM models: User, Problem, TestCase, Submission, and ExecutionResult
+11   | api/requirements.txt                     | Original     | 293 B    | 8f792be0ff96   | Python package requirements for FastAPI, SQLAlchemy, asyncpg, psycopg2, celery
+12   | api/schemas.py                           | Modified     | 2735 B   | 676e486808fe   | Pydantic schemas for request validation, submission creation, and execution results
+13   | api/seed_data.py                         | Original     | 19693 B  | f6134abde1c7   | Authoritative seed script populating 8 standard LeetCode problems and test cases
+14   | autoscaler/Dockerfile                    | Newly Added  | 139 B    | e486e88d386e   | Lightweight container for the queue autoscaler daemon with Docker CLI access
+15   | autoscaler/autoscaler.py                 | Modified     | 3727 B   | 5076c3f98b36   | Automated scaling daemon monitoring queue depth and adjusting worker replicas
+16   | bun.lock                                 | Original     | 74375 B  | 5a79cb16586b   | General Project Asset
+17   | docker-compose.yml                       | Original     | 4714 B   | d2b6f159b9bc   | Docker Compose multi-service topology defining DB, broker, workers, API, and monitoring
+18   | docker/cpp/Dockerfile.cpp                | Original     | 244 B    | 24c815c67dd2   | Isolated C++ judge container with GCC 13, non-root runner user, and seccomp limits
+19   | docker/java/Dockerfile.java              | Original     | 261 B    | 98dab6b7045a   | Isolated Java judge container with OpenJDK 21, memory cgroups, and execution harness
+20   | docker/python/Dockerfile.py              | Original     | 262 B    | 29b5f110056e   | Isolated Python judge container with Python 3.11, resource quotas, and drop-caps
+21   | index.html                               | Original     | 1329 B   | fc715b4ee54f   | HTML single page application root document
+22   | metadata.json                            | Original     | 355 B    | b6d4e5e251f9   | AI Studio application metadata and system permissions
+23   | observability/alert_rules.yml            | Original     | 995 B    | 25a84e8f3ee7   | Prometheus alerting rules for high queue latency, error spikes, and worker down events
+24   | observability/grafana_dashboard.json     | Original     | 1883 B   | f750b4db38fc   | Production Grafana JSON dashboard model with throughput, verdict, and worker metrics
+25   | observability/prometheus.yml             | Original     | 356 B    | 8e8301e9084d   | Prometheus scrape configuration for FastAPI, Celery, and host node exporters
+26   | package.json                             | Original     | 895 B    | 2df4f3387f3f   | Node.js dependency manifest including React, Monaco Editor, Lucide icons, and Tailwind
+27   | run_project.ps1                          | Newly Added  | 5463 B   | ed1f2bcd9727   | Windows PowerShell turnkey runner supporting local, docker, test, and build modes
+28   | server.ts                                | Modified     | 35290 B  | 351e8daef3eb   | Full-stack Express proxy with local multi-language sandbox and ZIP export endpoints
+29   | src/App.tsx                              | Modified     | 14087 B  | 031ba68a5224   | Main React application orchestrator, navigation router, and real-time state manager
+30   | src/components/ArchitectureDiagram.tsx   | Original     | 14963 B  | 6b9de3186ff2   | Interactive distributed architecture flow diagram visualizer
+31   | src/components/AuthPage.tsx              | Original     | 10878 B  | 687b5578c9a5   | User authentication view with role selection and session persistence
+32   | src/components/ContestLeaderboard.tsx    | Original     | 16108 B  | 4e29a0fe5dfa   | Real-time contest scoreboard with dynamic rank calculation and score aggregation
+33   | src/components/DashboardView.tsx         | Original     | 22544 B  | 9d5cb26e6a10   | System architecture overview, live cluster status, and component diagnostics
+34   | src/components/MonorepoViewer.tsx        | Original     | 5876 B   | c788cf425cad   | In-browser repository and monorepo source code explorer
+35   | src/components/Navbar.tsx                | Original     | 427 B    | 9df6c4a685ed   | Top navigation bar with cluster connection indicator and system statistics
+36   | src/components/ObservabilityDashboard.tsx | Original     | 14121 B  | f1f4733332df   | Integrated monitoring dashboard displaying throughput, queue, and error charts
+37   | src/components/ProblemEditorView.tsx     | Modified     | 32330 B  | 501cd982584f   | Full-featured code editor with Monaco, language selection, test tabs, and verdict banner
+38   | src/components/ProblemListView.tsx       | Modified     | 9395 B   | fe6a55340676   | Categorized problem catalog with search, difficulty filters, and acceptance stats
+39   | src/components/SecurityAuditPanel.tsx    | Original     | 19581 B  | e08c46bbff08   | Live security inspection panel displaying Layer 1 AST checks and seccomp profiles
+40   | src/components/Sidebar.tsx               | Original     | 12416 B  | 20604b1ca19a   | Collapsible lateral navigation sidebar connecting all judge modules
+41   | src/components/SubmissionHistoryView.tsx | Original     | 8893 B   | ee8c56915fbd   | Historical submission ledger with execution breakdown and re-run triggers
+42   | src/components/SubmissionPanel.tsx       | Modified     | 26201 B  | a7b35ef98dc2   | Modal execution result inspector showing granular per-test-case verdicts and logs
+43   | src/components/WorkerClusterView.tsx     | Original     | 14378 B  | 1b68a39749fe   | Live worker node cluster monitor with load distribution and scaling controls
+44   | src/data/problems.ts                     | Original     | 35940 B  | 42a76a3b11ca   | Problem definitions, starter code templates for 4 languages, and sample test cases
+45   | src/index.css                            | Original     | 23 B     | 42070e0b45bb   | Global styles and Tailwind CSS utility imports
+46   | src/main.tsx                             | Original     | 231 B    | 5580d48b0fec   | React application DOM mount point and root render configuration
+47   | src/types.ts                             | Original     | 2202 B   | 6796830fec49   | Core TypeScript type definitions for Submissions, TestCases, Verdicts, and Workers
+48   | src/utils/apiClient.ts                   | Modified     | 6882 B   | 29b9fb2febf3   | Client-side API service with async polling, rate limit handling, and run endpoint calls
+49   | src/utils/codeEvaluator.ts               | Original     | 1408 B   | e260232a4992   | Client-side bracket validation and pre-submission syntax sanity checks
+50   | tests/chaos_test.py                      | Original     | 3086 B   | ff03092937b2   | Chaos engineering suite simulating worker crashes, broker partitions, and node restarts
+51   | tests/test_api_endpoints.py              | Modified     | 3793 B   | df57e88e3f21   | Integration test suite for FastAPI REST endpoints and database models
+52   | tests/test_evaluation_engine.py          | Modified     | 10465 B  | ed3367da1516   | Comprehensive regression suite verifying AC, WA, CE, RE, TLE, and security rejections
+53   | tsconfig.json                            | Original     | 508 B    | e93e15c3794e   | TypeScript compiler options and path aliases configuration
+54   | vite.config.ts                           | Original     | 708 B    | c7b7cc4b3a6b   | Vite build tool configuration and Tailwind CSS plugin integration
+55   | worker/Dockerfile                        | Newly Added  | 376 B    | 38c3a52eff99   | Multi-stage container definition for Celery execution worker with Docker-in-Docker support
+56   | worker/adapters.py                       | Newly Added  | 15745 B  | b396f4dfd1a9   | Language harness generators for Python, C++, Java, and JavaScript test execution
+57   | worker/celery_app.py                     | Original     | 1243 B   | b54cd970af99   | Celery application initialization and RabbitMQ AMQP broker binding
+58   | worker/db.py                             | Newly Added  | 1042 B   | a1d0787bcfe8   | Synchronous database session provider for Celery worker tasks
+59   | worker/requirements.txt                  | Original     | 137 B    | 9fc1da8dfaa3   | Python package requirements for Celery worker, Docker SDK, and SQLAlchemy
+60   | worker/sandbox.py                        | Modified     | 35064 B  | 2270fa1b6196   | Core Docker container and host subprocess sandbox execution engine with resource limits
+61   | worker/static_analysis.py                | Modified     | 5259 B   | 434f7800938e   | Defense-in-depth static AST and pattern analysis pre-filter for dangerous operations
+62   | worker/tasks.py                          | Modified     | 5590 B   | 8d33b3ddb093   | Asynchronous Celery task definition for submission evaluation, grading, and DB updates
+
+=============================================================================================================================
+END OF MANIFEST
